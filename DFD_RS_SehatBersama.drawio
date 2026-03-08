@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="1">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- ══════════════════════════════════════
+         JUDUL
+    ══════════════════════════════════════ -->
+    <mxCell id="title" value="&lt;b&gt;DATA FLOW DIAGRAM (DFD) LEVEL 1&lt;/b&gt;&lt;br&gt;Sistem Penerimaan Tamu — RS Sehat Bersama"
+      style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#0b2b40;fontFamily=Helvetica;"
+      vertex="1" parent="1">
+      <mxGeometry x="200" y="20" width="760" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- ══════════════════════════════════════
+         ZONA P1 — LOGIN
+    ══════════════════════════════════════ -->
+    <mxCell id="zone1" value="P.1.0 — LOGIN"
+      style="swimlane;startSize=25;fillColor=#f0faf9;strokeColor=#0d7377;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#0d7377;dashed=1;dashPattern=8 4;rounded=1;arcSize=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="80" width="1110" height="210" as="geometry"/>
+    </mxCell>
+
+    <!-- Entitas: Admin (P1) -->
+    <mxCell id="admin1" value="&lt;b&gt;👤 Admin /&lt;br&gt;Petugas RS&lt;/b&gt;"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0b2b40;strokeColor=#0d7377;strokeWidth=2.5;fontColor=#ffffff;fontSize=11;arcSize=15;"
+      vertex="1" parent="zone1">
+      <mxGeometry x="20" y="70" width="120" height="70" as="geometry"/>
+    </mxCell>
+
+    <!-- Proses P1.0 -->
+    <mxCell id="p1" value="&lt;font style=&quot;font-size:10px;color:rgba(255,255,255,0.75);&quot;&gt;P.1.0&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:14px;&quot;&gt;Login&lt;/font&gt;&lt;/b&gt;"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#0d7377;strokeColor=#ffffff;strokeWidth=3;fontColor=#ffffff;fontSize=12;shadow=1;"
+      vertex="1" parent="zone1">
+      <mxGeometry x="420" y="45" width="140" height="140" as="geometry"/>
+    </mxCell>
+
+    <!-- Store D1: tb_user -->
+    <mxCell id="d1" value="&lt;b&gt;D1 | tb_user&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#888;&quot;&gt;Data akun petugas RS&lt;/font&gt;"
+      style="shape=mxgraph.dfd.dataStore;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#f5a623;strokeWidth=2;fontSize=11;"
+      vertex="1" parent="zone1">
+      <mxGeometry x="850" y="50" width="200" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Store D2: tb_session -->
+    <mxCell id="d2" value="&lt;b&gt;D2 | tb_session&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#888;&quot;&gt;Data sesi login aktif&lt;/font&gt;"
+      style="shape=mxgraph.dfd.dataStore;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#f5a623;strokeWidth=2;fontSize=11;"
+      vertex="1" parent="zone1">
+      <mxGeometry x="850" y="135" width="200" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: Admin → P1 (informasi_login) -->
+    <mxCell id="e1" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;informasi_login&lt;/b&gt;&lt;br&gt;(email / password)&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=2;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="admin1" target="p1" parent="zone1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: P1 → Admin (informasi_session) -->
+    <mxCell id="e2" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;informasi_session&lt;/b&gt;&lt;br&gt;(hak akses diberikan)&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=2;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="p1" target="admin1" parent="zone1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: P1 → D1 (cek dt_user) -->
+    <mxCell id="e3" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;cek dt_user&lt;/b&gt;&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=1.8;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="p1" target="d1" parent="zone1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: D1 → P1 (dt_user valid) -->
+    <mxCell id="e4" value="&lt;font style=&quot;font-size:10px;color:#888;&quot;&gt;dt_user valid&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=1.8;fontColor=#888888;fontSize=10;dashed=0;"
+      edge="1" source="d1" target="p1" parent="zone1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="820" y="68"/>
+          <mxPoint x="820" y="85"/>
+          <mxPoint x="580" y="85"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Arrow: P1 → D2 (simpan dt_session) -->
+    <mxCell id="e5" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;simpan dt_session&lt;/b&gt;&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=1.8;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="p1" target="d2" parent="zone1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: D2 → P1 (dt_session) -->
+    <mxCell id="e6" value="&lt;font style=&quot;font-size:10px;color:#888;&quot;&gt;dt_session&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=1.8;fontColor=#888888;fontSize=10;"
+      edge="1" source="d2" target="p1" parent="zone1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="820" y="158"/>
+          <mxPoint x="820" y="175"/>
+          <mxPoint x="580" y="175"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+
+    <!-- ══════════════════════════════════════
+         KONEKSI P1 → P2
+    ══════════════════════════════════════ -->
+    <mxCell id="conn12" value="&lt;b&gt;session_aktif&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Login berhasil → akses P.2.0 terbuka&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#e05252;strokeWidth=3;fontColor=#c0392b;fontSize=10;fontStyle=1;fillColor=#fff3f3;rounded=1;labelBackgroundColor=#fff3f3;labelBorderColor=#e05252;"
+      edge="1" source="p1" target="p2" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ══════════════════════════════════════
+         ZONA P2 — KELOLA DATA TAMU
+    ══════════════════════════════════════ -->
+    <mxCell id="zone2" value="P.2.0 — KELOLA DATA TAMU"
+      style="swimlane;startSize=25;fillColor=#fffbf0;strokeColor=#f5a623;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#c07a00;dashed=1;dashPattern=8 4;rounded=1;arcSize=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="370" width="1110" height="210" as="geometry"/>
+    </mxCell>
+
+    <!-- Entitas: Admin (P2) -->
+    <mxCell id="admin2" value="&lt;b&gt;👤 Admin /&lt;br&gt;Petugas RS&lt;/b&gt;"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0b2b40;strokeColor=#f5a623;strokeWidth=2.5;fontColor=#ffffff;fontSize=11;arcSize=15;"
+      vertex="1" parent="zone2">
+      <mxGeometry x="20" y="70" width="120" height="70" as="geometry"/>
+    </mxCell>
+
+    <!-- Proses P2.0 -->
+    <mxCell id="p2" value="&lt;font style=&quot;font-size:10px;color:rgba(255,255,255,0.75);&quot;&gt;P.2.0&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:13px;&quot;&gt;Kelola Data&lt;br&gt;Tamu&lt;/font&gt;&lt;/b&gt;"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#0d7377;strokeColor=#ffffff;strokeWidth=3;fontColor=#ffffff;fontSize=12;shadow=1;"
+      vertex="1" parent="zone2">
+      <mxGeometry x="420" y="40" width="140" height="140" as="geometry"/>
+    </mxCell>
+
+    <!-- Store D3: tb_guest -->
+    <mxCell id="d3" value="&lt;b&gt;D3 | tb_guest&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#888;&quot;&gt;Data tamu / pengunjung RS&lt;/font&gt;"
+      style="shape=mxgraph.dfd.dataStore;whiteSpace=wrap;html=1;fillColor=#fff8e6;strokeColor=#f5a623;strokeWidth=2;fontSize=11;"
+      vertex="1" parent="zone2">
+      <mxGeometry x="850" y="85" width="210" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: Admin → P2 (dt_guest) -->
+    <mxCell id="e7" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;dt_guest&lt;/b&gt;&lt;br&gt;(tambah / ubah / hapus)&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=2;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="admin2" target="p2" parent="zone2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: P2 → Admin (informasi_guest) -->
+    <mxCell id="e8" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;informasi_guest&lt;/b&gt;&lt;br&gt;(konfirmasi / daftar tamu)&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=2;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="p2" target="admin2" parent="zone2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: P2 → D3 (simpan/update) -->
+    <mxCell id="e9" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;simpan / update&lt;/b&gt;&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=1.8;fontColor=#0b2b40;fontSize=10;"
+      edge="1" source="p2" target="d3" parent="zone2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: D3 → P2 (ambil dt_guest) -->
+    <mxCell id="e10" value="&lt;font style=&quot;font-size:10px;color:#888;&quot;&gt;ambil dt_guest&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;strokeColor=#0d7377;strokeWidth=1.8;fontColor=#888888;fontSize=10;"
+      edge="1" source="d3" target="p2" parent="zone2">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="820" y="108"/>
+          <mxPoint x="820" y="125"/>
+          <mxPoint x="580" y="125"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+
+    <!-- ══════════════════════════════════════
+         KONEKSI P2 → P3
+    ══════════════════════════════════════ -->
+    <mxCell id="conn23" value="&lt;b&gt;dt_guest_verified&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Tamu terdaftar → bisa daftar ke poli&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#e05252;strokeWidth=3;fontColor=#c0392b;fontSize=10;fontStyle=1;fillColor=#fff3f3;rounded=1;labelBackgroundColor=#fff3f3;labelBorderColor=#e05252;"
+      edge="1" source="p2" target="p3" parent="1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ══════════════════════════════════════
+         ZONA P3 — DAFTAR KUNJUNGAN
+    ══════════════════════════════════════ -->
+    <mxCell id="zone3" value="P.3.0 — DAFTAR KUNJUNGAN POLI"
+      style="swimlane;startSize=25;fillColor=#f0fff5;strokeColor=#27ae60;strokeWidth=2;fontStyle=1;fontSize=11;fontColor=#1a8549;dashed=1;dashPattern=8 4;rounded=1;arcSize=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="660" width="1110" height="230" as="geometry"/>
+    </mxCell>
+
+    <!-- Entitas: Pasien -->
+    <mxCell id="pasien" value="&lt;b&gt;🧑‍⚕️ Pasien /&lt;br&gt;Tamu RS&lt;/b&gt;"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0b2b40;strokeColor=#27ae60;strokeWidth=2.5;fontColor=#ffffff;fontSize=11;arcSize=15;"
+      vertex="1" parent="zone3">
+      <mxGeometry x="20" y="75" width="120" height="70" as="geometry"/>
+    </mxCell>
+
+    <!-- Proses P3.0 -->
+    <mxCell id="p3" value="&lt;font style=&quot;font-size:10px;color:rgba(255,255,255,0.75);&quot;&gt;P.3.0&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:13px;&quot;&gt;Daftar&lt;br&gt;Kunjungan&lt;/font&gt;&lt;/b&gt;"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#1a8549;strokeColor=#ffffff;strokeWidth=3;fontColor=#ffffff;fontSize=12;shadow=1;"
+      vertex="1" parent="zone3">
+      <mxGeometry x="420" y="45" width="140" height="140" as="geometry"/>
+    </mxCell>
+
+    <!-- Store D4: tb_kunjungan -->
+    <mxCell id="d4" value="&lt;b&gt;D4 | tb_kunjungan&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#888;&quot;&gt;Data kunjungan poli&lt;/font&gt;"
+      style="shape=mxgraph.dfd.dataStore;whiteSpace=wrap;html=1;fillColor=#e6f9ef;strokeColor=#27ae60;strokeWidth=2;fontSize=11;"
+      vertex="1" parent="zone3">
+      <mxGeometry x="840" y="70" width="210" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Output: Tiket Antrian -->
+    <mxCell id="tiket" value="&lt;b&gt;🎟️ Tiket&lt;br&gt;Nomor Antrian&lt;/b&gt;"
+      style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f9ef;strokeColor=#27ae60;strokeWidth=2;fontColor=#1a8549;fontSize=11;arcSize=15;"
+      vertex="1" parent="zone3">
+      <mxGeometry x="840" y="155" width="210" height="55" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: Pasien → P3 (data_kunjungan) -->
+    <mxCell id="e11" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;data_kunjungan&lt;/b&gt;&lt;br&gt;(nama, poli, keluhan, tgl)&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;strokeColor=#27ae60;strokeWidth=2;fontColor=#1a8549;fontSize=10;"
+      edge="1" source="pasien" target="p3" parent="zone3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: P3 → Pasien (tiket antrian) -->
+    <mxCell id="e12" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;tiket antrian&lt;/b&gt;&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;strokeColor=#27ae60;strokeWidth=2;fontColor=#1a8549;fontSize=10;"
+      edge="1" source="p3" target="pasien" parent="zone3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: P3 → D4 (simpan kunjungan) -->
+    <mxCell id="e13" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;simpan kunjungan&lt;/b&gt;&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#27ae60;strokeWidth=1.8;fontColor=#1a8549;fontSize=10;"
+      edge="1" source="p3" target="d4" parent="zone3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Arrow: D4 → P3 (nomor antrian) -->
+    <mxCell id="e14" value="&lt;font style=&quot;font-size:10px;color:#888;&quot;&gt;nomor antrian&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;strokeColor=#27ae60;strokeWidth=1.8;fontColor=#888888;fontSize=10;"
+      edge="1" source="d4" target="p3" parent="zone3">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="810" y="93"/>
+          <mxPoint x="810" y="118"/>
+          <mxPoint x="580" y="118"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Arrow: P3 → Tiket (cetak tiket) -->
+    <mxCell id="e15" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;cetak tiket&lt;/b&gt;&lt;/font&gt;"
+      style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#27ae60;strokeWidth=2;fontColor=#1a8549;fontSize=10;"
+      edge="1" source="p3" target="tiket" parent="zone3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+
+    <!-- ══════════════════════════════════════
+         KETERANGAN / LEGEND
+    ══════════════════════════════════════ -->
+    <mxCell id="legend" value="&lt;b&gt;📋 Keterangan Alur Antar Proses (garis merah):&lt;/b&gt;&lt;br&gt;• P.1.0 → P.2.0 : Setelah login berhasil, &lt;b&gt;session_aktif&lt;/b&gt; membuka akses ke Kelola Data Tamu&lt;br&gt;• P.2.0 → P.3.0 : Tamu sudah terdaftar (&lt;b&gt;dt_guest_verified&lt;/b&gt;) → dapat mendaftar ke antrian poli"
+      style="text;html=1;strokeColor=#e05252;fillColor=#fff3f3;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;fontColor=#c0392b;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="910" width="1110" height="60" as="geometry"/>
+    </mxCell>
+
+  </root>
+</mxGraphModel>
